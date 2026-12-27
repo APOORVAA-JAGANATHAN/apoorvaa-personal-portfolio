@@ -1,0 +1,58 @@
+[
+  {
+    "id": "ai-powered-smart-agriculture-dashboard",
+    "slug": "ai-powered-smart-agriculture-dashboard",
+    "title": "AI Powered Smart Agriculture Dashboard",
+    "category": "Full-Stack & Analytics",
+    "summary": "An intelligent decision-support dashboard bringing soil moisture readings, environmental metrics, irrigation scheduling, and crop advisory insights into one clear interface.",
+    "description": "The AI Powered Smart Agriculture Dashboard combines real-time environmental monitoring with actionable crop suitability insights for smarter farming decisions.\n\nBuilt with a clean modular React frontend and structured backend API workflows, it surfaces soil moisture trends, ambient temperature, relative humidity, water usage summaries, and irrigation status in a responsive interface designed for quick reading on desktop and mobile.",
+    "technologies": [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MySQL"
+    ],
+    "highlights": [
+      "Soil moisture, temperature, humidity, and water usage monitoring panels",
+      "24-hour soil moisture trend visualization with optimal target zone",
+      "Crop suitability recommendations and irrigation valve status overview",
+      "Responsive layout engineered for fast reading across screen sizes"
+    ],
+    "thumbnail": "/projects/ai-powered-smart-agriculture-dashboard/thumbnail.jpg",
+    "screenshots": [
+      "/projects/ai-powered-smart-agriculture-dashboard/thumbnail.jpg"
+    ],
+    "githubUrl": "",
+    "liveUrl": "",
+    "completionDate": "2025-10-24",
+    "featured": true
+  },
+  {
+    "id": "custom-web-applications",
+    "slug": "custom-web-applications",
+    "title": "Custom Web Applications",
+    "category": "Web Applications",
+    "summary": "Practical, database-integrated web applications featuring responsive user interfaces, structured CRUD workflows, and clean modular architecture.",
+    "description": "A collection of personal and academic web applications built around real operational workflows, clean data tables, search/filter utilities, and maintainable component structures.\n\nEach application emphasizes clear typography, straightforward navigation, responsive layouts, and reliable data handling across frontend and backend layers.",
+    "technologies": [
+      "React.js",
+      "JavaScript",
+      "Node.js",
+      "MySQL"
+    ],
+    "highlights": [
+      "Modular responsive UI built with reusable React components",
+      "Structured dashboard layouts with search, filtering, and analytics panels",
+      "Clean relational schema modeling and validated API workflows",
+      "Focused on usability, clarity, and maintainable code structure"
+    ],
+    "thumbnail": "/projects/custom-web-applications/thumbnail.svg",
+    "screenshots": [
+      "/projects/custom-web-applications/thumbnail.svg"
+    ],
+    "githubUrl": "",
+    "liveUrl": "",
+    "completionDate": "2025-06-15",
+    "featured": false
+  }
+]

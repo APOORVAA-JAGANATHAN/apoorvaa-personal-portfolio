@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="55%" stop-color="#132531"/>
+      <stop offset="100%" stop-color="#1a1735"/>
+    </linearGradient>
+    <linearGradient id="chartFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#19C5B1" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#19C5B1" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="560" rx="24" fill="url(#bg2)"/>
+  <rect x="44" y="40" width="872" height="480" rx="18" fill="#151e31" stroke="rgba(216,220,229,0.16)" stroke-width="1.5"/>
+  <rect x="44" y="40" width="872" height="48" rx="18" fill="#1b263d"/>
+  <circle cx="74" cy="64" r="6" fill="#e06c75"/>
+  <circle cx="96" cy="64" r="6" fill="#e5c07b"/>
+  <circle cx="118" cy="64" r="6" fill="#19C5B1"/>
+  <text x="150" y="69" fill="#D8DCE5" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600" letter-spacing="1">AI POWERED SMART AGRICULTURE DASHBOARD — TELEMETRY &amp; ADVISORY</text>
+  <!-- Telemetry Cards -->
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="68" y="108" width="260" height="128" rx="12" fill="#111827" stroke="#26324d"/>
+    <text x="90" y="138" fill="#19C5B1" font-size="12" font-weight="700" letter-spacing="1.2">SOIL MOISTURE INDEX</text>
+    <text x="90" y="182" fill="#F1E9DD" font-size="28" font-weight="700">Optimal Zone</text>
+    <rect x="90" y="200" width="212" height="8" rx="4" fill="#1f2937"/><rect x="90" y="200" width="148" height="8" rx="4" fill="#19C5B1"/>
+    <rect x="350" y="108" width="260" height="128" rx="12" fill="#111827" stroke="#26324d"/>
+    <text x="372" y="138" fill="#7655D9" font-size="12" font-weight="700" letter-spacing="1.2">CROP SUITABILITY AI</text>
+    <text x="372" y="182" fill="#F1E9DD" font-size="28" font-weight="700">Model Advisory</text>
+    <text x="372" y="210" fill="#D8DCE5" font-size="12">Python inference • NPK &amp; Climate</text>
+    <rect x="632" y="108" width="260" height="128" rx="12" fill="#111827" stroke="#26324d"/>
+    <text x="654" y="138" fill="#19C5B1" font-size="12" font-weight="700" letter-spacing="1.2">IRRIGATION ENGINE</text>
+    <text x="654" y="182" fill="#F1E9DD" font-size="28" font-weight="700">Smart Schedule</text>
+    <text x="654" y="210" fill="#D8DCE5" font-size="12">Threshold alerts &amp; water savings</text>
+  </g>
+  <!-- Predictive Analytics Chart -->
+  <rect x="68" y="256" width="542" height="240" rx="12" fill="#111827" stroke="#26324d"/>
+  <text x="92" y="290" fill="#D8DCE5" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">ENVIRONMENTAL TELEMETRY &amp; SEASONAL CURVE</text>
+  <path d="M96 446 C150 420, 195 360, 260 375 C325 390, 380 315, 445 335 C505 352, 540 296, 586 310 L586 468 L96 468 Z" fill="url(#chartFill)"/>
+  <path d="M96 446 C150 420, 195 360, 260 375 C325 390, 380 315, 445 335 C505 352, 540 296, 586 310" fill="none" stroke="#19C5B1" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M96 452 C170 432, 230 410, 300 416 C370 422, 430 375, 586 368" fill="none" stroke="#7655D9" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <!-- AI Insights Panel -->
+  <rect x="632" y="256" width="260" height="240" rx="12" fill="#111827" stroke="#26324d"/>
+  <text x="654" y="290" fill="#7655D9" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">AI DECISION SUPPORT</text>
+  <rect x="654" y="314" width="216" height="48" rx="8" fill="#192338"/>
+  <text x="670" y="336" fill="#F1E9DD" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Soil Nutrient Balance</text>
+  <text x="670" y="352" fill="#19C5B1" font-family="Segoe UI, sans-serif" font-size="11">N-P-K profile analyzed</text>
+  <rect x="654" y="374" width="216" height="48" rx="8" fill="#192338"/>
+  <text x="670" y="396" fill="#F1E9DD" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Weather &amp; Moisture Cue</text>
+  <text x="670" y="412" fill="#D8DCE5" font-family="Segoe UI, sans-serif" font-size="11">Predictive irrigation timing</text>
+  <rect x="654" y="434" width="216" height="44" rx="8" fill="#19C5B1" opacity="0.16" stroke="#19C5B1"/>
+  <text x="670" y="460" fill="#F1E9DD" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">Python + AI + MySQL</text>
+</svg>

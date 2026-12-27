@@ -1,0 +1,130 @@
+[
+  {
+    "id": "frontend",
+    "index": "01",
+    "title": "Frontend",
+    "subtitle": "Interfaces & visual architecture",
+    "skills": [
+      {
+        "id": "html5",
+        "name": "HTML5",
+        "code": "H5",
+        "icon": "Code2",
+        "note": "Semantic markup & accessibility",
+        "proficiency": ""
+      },
+      {
+        "id": "css3",
+        "name": "CSS3",
+        "code": "C3",
+        "icon": "Palette",
+        "note": "Grid, Flexbox & editorial motion",
+        "proficiency": ""
+      },
+      {
+        "id": "javascript",
+        "name": "JavaScript",
+        "code": "JS",
+        "icon": "Braces",
+        "note": "ES6+, DOM & async APIs",
+        "proficiency": ""
+      },
+      {
+        "id": "react-js",
+        "name": "React.js",
+        "code": "RX",
+        "icon": "Atom",
+        "note": "Reusable components & state",
+        "proficiency": ""
+      }
+    ]
+  },
+  {
+    "id": "backend",
+    "index": "02",
+    "title": "Backend",
+    "subtitle": "Server logic & REST APIs",
+    "skills": [
+      {
+        "id": "node-js",
+        "name": "Node.js",
+        "code": "ND",
+        "icon": "Server",
+        "note": "Event-driven backend runtime",
+        "proficiency": ""
+      },
+      {
+        "id": "express-js",
+        "name": "Express.js",
+        "code": "EX",
+        "icon": "Route",
+        "note": "Structured APIs & middleware",
+        "proficiency": ""
+      }
+    ]
+  },
+  {
+    "id": "database",
+    "index": "03",
+    "title": "Database",
+    "subtitle": "Relational modeling & queries",
+    "skills": [
+      {
+        "id": "mysql",
+        "name": "MySQL",
+        "code": "SQL",
+        "icon": "Database",
+        "note": "Normalized schemas & integrity",
+        "proficiency": ""
+      }
+    ]
+  },
+  {
+    "id": "other",
+    "index": "04",
+    "title": "Other",
+    "subtitle": "Design craft & productivity",
+    "skills": [
+      {
+        "id": "ui-ux-design",
+        "name": "UI/UX Design",
+        "code": "UX",
+        "icon": "PenTool",
+        "note": "Wireframes & editorial systems",
+        "proficiency": ""
+      },
+      {
+        "id": "responsive-web-development",
+        "name": "Responsive Web Development",
+        "code": "RWD",
+        "icon": "Smartphone",
+        "note": "Desktop, tablet & mobile layouts",
+        "proficiency": ""
+      },
+      {
+        "id": "software-development",
+        "name": "Software Development",
+        "code": "DEV",
+        "icon": "Cpu",
+        "note": "End-to-end build & delivery",
+        "proficiency": ""
+      },
+      {
+        "id": "microsoft-office",
+        "name": "Microsoft Office",
+        "code": "OFF",
+        "icon": "FileText",
+        "note": "Docs, decks & reporting",
+        "proficiency": ""
+      },
+      {
+        "id": "ms-excel",
+        "name": "MS Excel",
+        "code": "XLS",
+        "icon": "Table",
+        "note": "Structured sheets & analysis",
+        "proficiency": ""
+      }
+    ]
+  }
+]
