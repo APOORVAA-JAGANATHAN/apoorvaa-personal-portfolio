@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -11,21 +11,62 @@ import {
 } from 'lucide-react';
 import projectsData from '../data/projects.json';
 import { formatDisplayDate } from '../lib/api';
-
-function sortProjectsLatest(list) {
-  return [...list].sort((a, b) => {
-    const da = a.completionDate ? new Date(a.completionDate).getTime() : 0;
-    const db = b.completionDate ? new Date(b.completionDate).getTime() : 0;
-    return db - da;
-  });
-}
+import {
+  PUBLIC_PROJECT_COLUMNS,
+  normalizeSupabaseProject,
+  sortProjectsLatest
+} from '../lib/projects';
+import { supabase } from '../lib/supabase';
 
 export function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState('all');
+  const [remoteProjects, setRemoteProjects] = useState(null);
+
+  useEffect(() => {
+    if (!supabase) return undefined;
+    let active = true;
+
+    const loadProjects = async () => {
+      const { data, error } = await supabase
+        .from('projects')
+        .select(PUBLIC_PROJECT_COLUMNS)
+        .eq('published', true)
+        .order('completion_date', { ascending: false, nullsFirst: false })
+        .order('created_at', { ascending: false });
+
+      if (error || !active) return;
+      if (Array.isArray(data) && data.length > 0) {
+        setRemoteProjects(sortProjectsLatest(data.map(normalizeSupabaseProject)));
+      } else {
+        setRemoteProjects(null);
+      }
+    };
+
+    loadProjects().catch(() => {});
+
+    const channel = supabase
+      .channel('public-projects-gallery')
+      .on('postgres_changes', {
+        event: '*',
+        schema: 'public',
+        table: 'projects'
+      }, () => {
+        loadProjects().catch(() => {});
+      })
+      .subscribe();
+
+    return () => {
+      active = false;
+      supabase.removeChannel(channel);
+    };
+  }, []);
 
   const projects = useMemo(
-    () => sortProjectsLatest(Array.isArray(projectsData) ? projectsData : []),
-    []
+    () =>
+      remoteProjects && remoteProjects.length > 0
+        ? remoteProjects
+        : sortProjectsLatest(Array.isArray(projectsData) ? projectsData : []),
+    [remoteProjects]
   );
 
   const featuredProjects = useMemo(

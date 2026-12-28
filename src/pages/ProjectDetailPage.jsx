@@ -13,16 +13,53 @@ import {
 } from 'lucide-react';
 import projectsData from '../data/projects.json';
 import { formatDisplayDate } from '../lib/api';
+import { PUBLIC_PROJECT_COLUMNS, normalizeSupabaseProject } from '../lib/projects';
+import { supabase } from '../lib/supabase';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 
 export function ProjectDetailPage() {
   const { slug } = useParams();
   const [lightboxUrl, setLightboxUrl] = useState('');
-
-  const project = (Array.isArray(projectsData) ? projectsData : []).find(
+  const staticMatch = (Array.isArray(projectsData) ? projectsData : []).find(
     (p) => p.slug === slug || p.id === slug
   );
+  const [remoteProject, setRemoteProject] = useState(null);
+  const [loadingRemote, setLoadingRemote] = useState(Boolean(supabase && !staticMatch));
+
+  useEffect(() => {
+    if (!supabase || !slug) {
+      setLoadingRemote(false);
+      return undefined;
+    }
+    let active = true;
+    setLoadingRemote(!staticMatch);
+
+    supabase
+      .from('projects')
+      .select(PUBLIC_PROJECT_COLUMNS)
+      .eq('slug', slug)
+      .eq('published', true)
+      .maybeSingle()
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (!error && data) {
+          setRemoteProject(normalizeSupabaseProject(data));
+        } else if (!staticMatch) {
+          setRemoteProject(null);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setLoadingRemote(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [slug, Boolean(staticMatch)]);
+
+  const project = remoteProject || staticMatch;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -58,7 +95,15 @@ export function ProjectDetailPage() {
             </Link>
           </div>
 
-          {!project ? (
+          {loadingRemote && !project ? (
+            <div className="works-state-box">
+              <FolderOpen size={24} />
+              <div>
+                <strong>Loading project...</strong>
+                <p>Fetching project details.</p>
+              </div>
+            </div>
+          ) : !project ? (
             <div className="works-state-box works-state-error" role="alert">
               <AlertCircle size={24} />
               <div>

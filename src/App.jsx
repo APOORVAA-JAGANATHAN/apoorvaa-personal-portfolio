@@ -16,7 +16,7 @@ import { ProjectDetailPage } from './pages/ProjectDetailPage';
 const LocalProjectManager = import.meta.env.DEV
   ? lazy(() => import('./pages/LocalProjectManager'))
   : null;
-const OnlineCertificateManager = lazy(() => import('./pages/OnlineCertificateManager'));
+const OnlineAdminDashboard = lazy(() => import('./pages/OnlineAdminDashboard'));
 
 function PortfolioHome() {
   const { hash } = useLocation();
@@ -65,8 +65,8 @@ export function App() {
         <Route
           path="/admin"
           element={
-            <Suspense fallback={<div style={{ padding: '3rem', textAlign: 'center' }}>Loading certificate manager...</div>}>
-              <OnlineCertificateManager />
+            <Suspense fallback={<div style={{ padding: '3rem', textAlign: 'center' }}>Loading admin dashboard...</div>}>
+              <OnlineAdminDashboard />
             </Suspense>
           }
         />

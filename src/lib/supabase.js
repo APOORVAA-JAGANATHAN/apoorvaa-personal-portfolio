@@ -24,3 +24,11 @@ export const CERTIFICATE_MIME_TYPES = [
   'image/webp',
   'application/pdf'
 ];
+
+export const PROJECT_BUCKET = 'portfolio-projects';
+export const PROJECT_MAX_BYTES = 8 * 1024 * 1024;
+export const PROJECT_MIME_TYPES = [
+  'image/jpeg',
+  'image/png',
+  'image/webp'
+];

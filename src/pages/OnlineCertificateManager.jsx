@@ -77,9 +77,9 @@ async function hasValidCertificateSignature(nextFile) {
   return false;
 }
 
-export function OnlineCertificateManager() {
-  const [session, setSession] = useState(null);
-  const [authLoading, setAuthLoading] = useState(true);
+export function OnlineCertificateManager({ embedded = false, session: externalSession = null } = {}) {
+  const [internalSession, setInternalSession] = useState(null);
+  const [authLoading, setAuthLoading] = useState(!embedded);
   const [authError, setAuthError] = useState('');
   const [certificates, setCertificates] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -97,9 +97,15 @@ export function OnlineCertificateManager() {
   const [password, setPassword] = useState('');
   const inputRef = useRef(null);
 
+  const session = embedded ? externalSession : internalSession;
+  const setSession = setInternalSession;
   const isAdmin = session?.user?.app_metadata?.portfolio_admin === true;
 
   useEffect(() => {
+    if (embedded) {
+      setAuthLoading(false);
+      return undefined;
+    }
     if (!supabase) {
       setAuthLoading(false);
       return undefined;
@@ -139,7 +145,7 @@ export function OnlineCertificateManager() {
       active = false;
       subscription.unsubscribe();
     };
-  }, []);
+  }, [embedded]);
 
   useEffect(() => {
     if (!isAdmin || !supabase) return undefined;
@@ -451,11 +457,11 @@ export function OnlineCertificateManager() {
     }
   };
 
-  if (authLoading) {
+  if (!embedded && authLoading) {
     return <main className="container section-block"><p>Checking admin session...</p></main>;
   }
 
-  if (!isSupabaseConfigured || !supabase) {
+  if (!embedded && (!isSupabaseConfigured || !supabase)) {
     return (
       <div className="graph-paper" style={{ minHeight: '100vh' }}>
         <div className="paper-grain" aria-hidden="true" />
@@ -470,55 +476,8 @@ export function OnlineCertificateManager() {
     );
   }
 
-  return (
-    <div className="graph-paper online-certificate-manager" style={{ minHeight: '100vh', paddingBottom: '4rem' }}>
-      <div className="paper-grain" aria-hidden="true" />
-      <header className="site-header">
-        <div className="container nav-inner">
-          <Link to="/" className="brand-mark" aria-label="Return to Apoorvaa GJ portfolio">
-            <span className="brand-stamp" aria-hidden="true">A</span>
-            <span>PERSONAL CERTIFICATE MANAGER</span>
-          </Link>
-          <div className="online-manager-header-actions">
-            {isAdmin && <span className="tech-tag">ADMIN SESSION</span>}
-            {isAdmin
-              ? <button type="button" className="btn-editorial btn-secondary" onClick={handleLogout}><LogOut size={14} /> Sign out</button>
-              : <Link to="/" className="btn-editorial btn-secondary"><ArrowLeft size={14} /> Portfolio</Link>}
-          </div>
-        </div>
-      </header>
-
-      <main className="container online-manager-main">
-        {!session ? (
-          <section className="admin-panel online-admin-login">
-            <span className="kicker"><span className="kicker-dot" />Private Access</span>
-            <h1 className="admin-panel-title">ADMIN SIGN IN</h1>
-            <p>Sign in with the portfolio admin account to manage certificates.</p>
-            {authError && <div className="form-feedback error" role="alert"><AlertCircle size={16} />{authError}</div>}
-            <form className="admin-form-grid online-login-form" onSubmit={handleLogin}>
-              <div className="form-field span-2">
-                <label htmlFor="online-admin-email">Email</label>
-                <input id="online-admin-email" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required />
-              </div>
-              <div className="form-field span-2">
-                <label htmlFor="online-admin-password">Password</label>
-                <input id="online-admin-password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
-              </div>
-              <button type="submit" className="btn-editorial btn-primary span-2"><LogIn size={15} /> Sign in</button>
-            </form>
-          </section>
-        ) : !isAdmin ? (
-          <section className="admin-panel online-admin-notice" role="alert">
-            <AlertCircle size={24} />
-            <div>
-              <h1 className="admin-panel-title">ADMIN ACCESS REQUIRED</h1>
-              <p>This account does not have the protected portfolio admin claim. No management controls are available.</p>
-              {authError && <p className="form-feedback error">{authError}</p>}
-              <button type="button" className="btn-editorial btn-secondary" onClick={handleLogout}><LogOut size={14} /> Sign out</button>
-            </div>
-          </section>
-        ) : (
-          <>
+  const content = (
+    <>
             <section className="admin-panel online-manager-intro">
               <div>
                 <span className="kicker"><span className="kicker-dot" />Supabase Storage &amp; Database</span>
@@ -571,7 +530,7 @@ export function OnlineCertificateManager() {
                     <textarea id="online-cert-description" rows={3} value={form.description} onChange={(event) => setForm({ ...form, description: event.target.value })} />
                   </div>
                   <div className="form-field span-2">
-                    <label>Certificate file *</label>
+                    <label htmlFor="online-cert-file">Certificate file *</label>
                     <div className="certificate-upload-row">
                       {(filePreview || editing?.file_url) && (
                         <div className="certificate-upload-preview">
@@ -581,7 +540,7 @@ export function OnlineCertificateManager() {
                           <span>{file?.name || editing?.storage_path?.split('/').pop()}</span>
                         </div>
                       )}
-                      <input ref={inputRef} type="file" accept={CERTIFICATE_MIME_TYPES.join(',')} hidden onChange={handleFile} />
+                      <input id="online-cert-file" ref={inputRef} type="file" accept={CERTIFICATE_MIME_TYPES.join(',')} hidden onChange={handleFile} />
                       <button type="button" className="btn-editorial btn-secondary" onClick={() => inputRef.current?.click()}>
                         {file || editing ? <Upload size={15} /> : <ImagePlus size={15} />}
                         {file || editing ? 'Choose replacement' : 'Choose file'}
@@ -656,10 +615,11 @@ export function OnlineCertificateManager() {
                 <div className="works-state-box"><Award size={24} /><div><strong>No certificates found</strong><p>Upload a course, internship, workshop, or certification record.</p></div></div>
               )}
             </section>
-          </>
-        )}
-      </main>
+    </>
+  );
 
+  const modals = (
+    <>
       {preview && (
         <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Certificate preview" onClick={() => setPreview(null)}>
           <div className="modal-sheet certificate-preview-modal" onClick={(event) => event.stopPropagation()}>
@@ -692,6 +652,68 @@ export function OnlineCertificateManager() {
           </div>
         </div>
       )}
+    </>
+  );
+
+  if (embedded) {
+    return (
+      <section aria-label="Online Certificates Manager">
+        {content}
+        {modals}
+      </section>
+    );
+  }
+
+  return (
+    <div className="graph-paper online-certificate-manager" style={{ minHeight: '100vh', paddingBottom: '4rem' }}>
+      <div className="paper-grain" aria-hidden="true" />
+      <header className="site-header">
+        <div className="container nav-inner">
+          <Link to="/" className="brand-mark" aria-label="Return to Apoorvaa GJ portfolio">
+            <span className="brand-stamp" aria-hidden="true">A</span>
+            <span>PERSONAL CERTIFICATE MANAGER</span>
+          </Link>
+          <div className="online-manager-header-actions">
+            {isAdmin && <span className="tech-tag">ADMIN SESSION</span>}
+            {isAdmin
+              ? <button type="button" className="btn-editorial btn-secondary" onClick={handleLogout}><LogOut size={14} /> Sign out</button>
+              : <Link to="/" className="btn-editorial btn-secondary"><ArrowLeft size={14} /> Portfolio</Link>}
+          </div>
+        </div>
+      </header>
+
+      <main className="container online-manager-main">
+        {!session ? (
+          <section className="admin-panel online-admin-login">
+            <span className="kicker"><span className="kicker-dot" />Private Access</span>
+            <h1 className="admin-panel-title">ADMIN SIGN IN</h1>
+            <p>Sign in with the portfolio admin account to manage certificates.</p>
+            {authError && <div className="form-feedback error" role="alert"><AlertCircle size={16} />{authError}</div>}
+            <form className="admin-form-grid online-login-form" onSubmit={handleLogin}>
+              <div className="form-field span-2">
+                <label htmlFor="online-admin-email">Email</label>
+                <input id="online-admin-email" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required />
+              </div>
+              <div className="form-field span-2">
+                <label htmlFor="online-admin-password">Password</label>
+                <input id="online-admin-password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+              </div>
+              <button type="submit" className="btn-editorial btn-primary span-2"><LogIn size={15} /> Sign in</button>
+            </form>
+          </section>
+        ) : !isAdmin ? (
+          <section className="admin-panel online-admin-notice" role="alert">
+            <AlertCircle size={24} />
+            <div>
+              <h1 className="admin-panel-title">ADMIN ACCESS REQUIRED</h1>
+              <p>This account does not have the protected portfolio admin claim. No management controls are available.</p>
+              {authError && <p className="form-feedback error">{authError}</p>}
+              <button type="button" className="btn-editorial btn-secondary" onClick={handleLogout}><LogOut size={14} /> Sign out</button>
+            </div>
+          </section>
+        ) : content}
+      </main>
+      {modals}
     </div>
   );
 }
